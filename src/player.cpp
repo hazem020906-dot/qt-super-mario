@@ -1,7 +1,6 @@
 #include "player.hpp"
-
 #include <QBrush>
-
+#include <QMessageBox>
 Player::Player(QGraphicsItem* parent)
     : QObject(), QGraphicsRectItem(parent), velocityY(0), onGround(false) {
   setRect(0, 0, 30, 60);
@@ -38,4 +37,9 @@ void Player::updateState() {
     velocityY = 0;
     onGround = true;
   }
+
+if (this->y() > 450) {//reaches further than platfrom
+    QMessageBox::critical(nullptr, "You lost!");
+    exit(0); // exits when player loses
+}
 }

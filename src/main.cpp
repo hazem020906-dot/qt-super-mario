@@ -3,8 +3,9 @@
 #include <QGraphicsScene>
 #include <QGraphicsView>
 #include <QTimer>
-
 #include "player.hpp"
+#include <QMessageBox>
+
 
 int main(int argc, char* argv[]) {
   QApplication app(argc, argv);
@@ -20,6 +21,18 @@ int main(int argc, char* argv[]) {
   ground.setBrush(Qt::darkGreen);
   ground.setPos(100, 250);
   scene.addItem(&ground);
+
+  //new platform to the right and higher the player can jump on to
+  QGraphicsRectItem* ground2 = new QGraphicsRectItem(0, 0, 300, 30);
+  ground2->setBrush(Qt::darkGreen);
+  ground2->setPos(450, 200);
+  scene.addItem(ground2);
+
+  //third platform
+  QGraphicsRectItem* ground3 = new QGraphicsRectItem(0, 0, 300, 30);
+  ground3->setBrush(Qt::darkGreen);
+  ground3->setPos(800, 150);
+  scene.addItem(ground3);
 
   QGraphicsView view(&scene);
   view.setWindowTitle("Qt Super Mario");
